@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dédji Chappuit, painter and sculptor</title>
+<meta name="description" content="Dédji Chappuit, painter and sculptor. Born in Benin, raised in France. Lives and works in London.">
+<link rel="canonical" href="https://dedji-art-portfolio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dédji Chappuit">
+<meta property="og:title" content="Dédji Chappuit, painter and sculptor">
+<meta property="og:description" content="Born in Benin, raised in France. Lives and works in London.">
+<meta property="og:url" content="https://dedji-art-portfolio.com/">
+<meta property="og:image" content="https://dedji-art-portfolio.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dédji Chappuit seen between the legs of her orange steel rebar sculpture What Holds.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/instrument-serif-latin-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/instrument-serif-latin-400-italic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/plus-jakarta-sans-latin-500-normal.woff2">
+<link rel="stylesheet" href="assets/fonts.css?v=5466a63eb6">
+<link rel="stylesheet" href="assets/app.css?v=c25f5dc950">
+</head>
+<body class="over-dark">
+<svg class="rail" id="rail" aria-hidden="true" focusable="false"><path id="rail-shadow"/><path id="rail-steel"/></svg>
+
+<a class="skip" href="#main">Skip to the works</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top">Dédji Chappuit</a>
+  <nav class="bar-links" aria-label="Main">
+    <a href="#s-the-cashew">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" class="menu-button" id="menu-open" aria-haspopup="dialog" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top">
+    <span class="brand">Dédji Chappuit</span>
+    <button type="button" class="menu-button" id="menu-close">Close</button>
+  </div>
+  <nav class="menu-links" aria-label="Menu">
+    <p class="menu-label">Works</p>
+    <ul id="menu-series"></ul>
+    <ul class="menu-pages">
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- Home: the opening, then the series as chapters -->
+  <div id="view-home">
+    <section class="opening" id="top" aria-label="Dédji Chappuit">
+      <img class="opening-img" fetchpriority="high" width="1741" height="2232"
+           src="media/light/10%20Portrait/Dedji%20Chappuit%20-%20portrait%20with%20What%20Holds%20-%202026.jpg"
+           alt="Dédji Chappuit looks at the camera between the legs of her orange steel rebar sculpture What Holds.">
+      <div class="opening-shade"></div>
+      <div class="opening-inner">
+        <div class="opening-title">
+          <p class="opening-role" id="opening-role"></p>
+          <h1 class="opening-name">Dédji Chappuit</h1>
+          <p class="opening-haiku" id="opening-haiku"></p>
+        </div>
+        <div class="opening-card">
+          <p class="opening-line" id="opening-line"></p>
+          <p class="opening-caption">Seen through <i>What Holds</i>, painted steel rebar, 2026</p>
+        </div>
+      </div>
+      <a class="opening-next" href="#s-the-cashew" aria-label="Go to the works">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg>
+      </a>
+    </section>
+
+    <nav class="series-index" id="series-index" aria-label="Series"></nav>
+    <div id="chapters"></div>
+  </div>
+
+  <!-- One page per work -->
+  <div id="view-work" hidden></div>
+
+  <!-- About: statement, biography, CV -->
+  <div id="view-about" hidden></div>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot-grid">
+    <h2 class="foot-title">Contact</h2>
+    <div class="foot-lines">
+      <p><a id="foot-email" href="#"></a></p>
+      <p><a id="foot-instagram" href="#" rel="noopener"></a></p>
+    </div>
+    <p class="foot-note" id="foot-note"></p>
+  </div>
+</footer>
+
+<!-- Inquiry about a work -->
+<div class="inquiry" id="inquiry" role="dialog" aria-modal="true" aria-labelledby="inquiry-title" hidden>
+  <div class="inquiry-panel">
+    <button type="button" class="inquiry-close" id="inquiry-close">Close</button>
+    <h2 class="inquiry-title" id="inquiry-title" tabindex="-1"></h2>
+    <div class="inquiry-work" id="inquiry-work"></div>
+    <p class="inquiry-lead">Write to the artist:</p>
+    <p class="inquiry-email" id="inquiry-email"></p>
+    <div class="inquiry-actions">
+      <a class="inquiry-write" id="inquiry-write" href="#contact">Write an e-mail</a>
+      <button type="button" class="inquiry-copy" id="inquiry-copy">Copy the address</button>
+    </div>
+    <p class="inquiry-done" id="inquiry-done" role="status"></p>
+  </div>
+</div>
+
+<!-- Enlarged view of an image -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view" hidden>
+  <div class="lightbox-top">
+    <p class="lightbox-label" id="lightbox-label"></p>
+    <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage"><img id="lightbox-img" alt=""></div>
+  <div class="lightbox-nav" id="lightbox-nav">
+    <button type="button" id="lightbox-prev" aria-label="Previous view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <span id="lightbox-count"></span>
+    <button type="button" id="lightbox-next" aria-label="Next view">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="assets/data.js?v=556ea08a21"></script>
+<script src="assets/app.js?v=d33abe28db"></script>
+</body>
+</html>

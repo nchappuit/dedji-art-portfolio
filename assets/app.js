@@ -550,23 +550,26 @@
   /* ---------- which view is shown ---------- */
   var views = { home: byId("view-home"), work: byId("view-work"), about: byId("view-about") };
   var current = "home", homeScroll = 0, aboutReady = false;
-  var opening = doc.querySelector(".opening");
+  var opening = doc.querySelector(".opening"), openingName = doc.querySelector(".opening-name");
 
   function jump(y) { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
   function show(name) {
     if (current === "home" && name !== "home") homeScroll = window.scrollY;
     Object.keys(views).forEach(function (key) { views[key].hidden = key !== name; });
+    doc.body.classList.toggle("contact-page", name === "contact");   // Contact: the contact band alone, as a page of its own
     current = name;
   }
-  // The bar is light-on-dark while the opening is behind it, dark-on-light everywhere else.
+  // The bar is light-on-dark while the opening or the Contact page is behind it, dark-on-light everywhere else.
   function paintBar() {
-    var dark = current === "home" && window.scrollY < opening.offsetHeight - 56;
-    doc.body.classList.toggle("over-dark", dark);
+    var overOpening = current === "home" && window.scrollY < opening.offsetHeight - 56;
+    var nameOnScreen = current === "home" && openingName.getBoundingClientRect().bottom > 56;
+    doc.body.classList.toggle("at-opening", nameOnScreen);      // the large name is on screen: the bar does not repeat it
+    doc.body.classList.toggle("over-dark", overOpening || current === "contact");
   }
   function markLinks(hash) {
     all(".bar-links a").forEach(function (a) {
       var target = a.getAttribute("href").slice(1);
-      var on = (target === "about" && hash === "about") || (target.indexOf("s-") === 0 && (hash.indexOf("s-") === 0 || hash.indexOf("w-") === 0));
+      var on = ((target === "about" || target === "contact") && hash === target) || (target.indexOf("s-") === 0 && (hash.indexOf("s-") === 0 || hash.indexOf("w-") === 0));
       if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
   }
@@ -576,7 +579,6 @@
     var back = !!(history.state && history.state.seen);
     if (!back) { try { history.replaceState({ seen: true }, ""); } catch (error) { /* no history here: nothing to restore */ } }
     closeLightbox(true); closeMenu(true); closeInquiry(true); pauseFilms();
-    if (hash === "contact") { paintBar(); return; }            // the contact band closes every view: the browser goes there itself
     var w = hash.indexOf("w-") === 0 ? workBySlug[hash.slice(2)] : null;
     if (w) {
       renderWork(w); show("work"); jump(0);
@@ -585,6 +587,9 @@
       if (!aboutReady) { renderAbout(); aboutReady = true; }
       show("about"); jump(0); doc.title = "About — " + D.artist;
       byId("about-title").focus({ preventScroll: true });
+    } else if (hash === "contact") {
+      show("contact"); jump(0); doc.title = "Contact — " + D.artist;
+      byId("contact-title").focus({ preventScroll: true });
     } else {
       var wasHome = current === "home";
       show("home"); doc.title = D.artist + ", painter and sculptor";

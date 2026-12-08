@@ -75,6 +75,9 @@ body.over-dark .bar {
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .brand { font: 600 13px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+/* On the opening the name is already there, large: the bar shows it only once the visitor has moved on. */
+.bar .brand { transition: opacity 0.25s ease, visibility 0.25s; }
+body.at-opening .bar .brand { opacity: 0; visibility: hidden; }
 .bar-links { display: flex; align-items: center; gap: 4px; }
 .bar-links a { padding: 10px 14px; font: 500 14.5px/1 var(--sans); text-decoration: none; }
 .bar-links a:hover, .bar-links a[aria-current="true"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
@@ -411,6 +414,12 @@ body.over-dark .bar {
 .foot-lines a:hover { color: var(--salmon); }
 .foot-note { grid-column: 2; margin: 14px 0 0; font-size: 14px; color: var(--paper-muted); }
 @media (max-width: 719px) { .foot-grid { grid-template-columns: 1fr; } .foot-note { grid-column: 1; } }
+/* Contact as a page of its own: the contact band alone, filling the window */
+body.contact-page .foot { display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--bar) + 32px) 0 clamp(48px, 6vw, 84px); }
+body.contact-page .foot-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 2.6vw, 36px); }
+body.contact-page .foot-title { font-size: clamp(64px, 11vw, 168px); letter-spacing: -0.02em; }
+body.contact-page .foot-lines p { margin-bottom: 10px; font-size: clamp(24px, 3.4vw, 46px); }
+body.contact-page .foot-note { grid-column: 1; margin-top: clamp(8px, 1.6vw, 24px); font-size: 15px; }
 
 /* ---------- Enlarged view ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: #0d0c0b; color: var(--paper); }

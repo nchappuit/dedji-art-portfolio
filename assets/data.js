@@ -108,6 +108,10 @@ window.SITE = {
   "handle": "@dedji_75",
   "url": "https://www.instagram.com/dedji_75/"
  },
+ "youtube": {
+  "handle": "@dedjichappuit",
+  "url": "https://www.youtube.com/@dedjichappuit"
+ },
  "series": [
   {
    "id": "the-cashew",

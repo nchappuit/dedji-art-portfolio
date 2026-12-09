@@ -419,6 +419,8 @@
     var email = byId("foot-email"), insta = byId("foot-instagram");
     email.href = "mailto:" + D.email; email.textContent = D.email;
     insta.href = D.instagram.url; insta.target = "_blank"; insta.textContent = "Instagram " + D.instagram.handle;
+    var yt = byId("foot-youtube");
+    if (yt && D.youtube) { yt.href = D.youtube.url; yt.target = "_blank"; yt.textContent = "YouTube " + D.youtube.handle; }
     byId("foot-note").textContent = D.origin;
   }
 

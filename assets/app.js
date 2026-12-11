@@ -422,6 +422,13 @@
     var yt = byId("foot-youtube");
     if (yt && D.youtube) { yt.href = D.youtube.url; yt.target = "_blank"; yt.textContent = "YouTube " + D.youtube.handle; }
     byId("foot-note").textContent = D.origin;
+    // One work beside the contact details, on the Contact page only (the band at the foot of the other pages stays as it is).
+    var art = D.contactWork && D.works.filter(function (w) { return w.slug === D.contactWork; })[0];
+    if (art) {
+      byId("foot-art").innerHTML = '<a href="#w-' + art.slug + '">' + picture(art.views[0], "(max-width: 899px) 88vw, 560px") + "</a>" +
+        '<figcaption><a href="#w-' + art.slug + '">' + titleLine(art) + "</a></figcaption>";
+      byId("contact").classList.add("has-art");
+    }
   }
 
   /* ---------- enlarged view ---------- */

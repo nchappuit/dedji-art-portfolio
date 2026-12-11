@@ -420,6 +420,23 @@ body.contact-page .foot-grid { grid-template-columns: minmax(0, 1fr); gap: clamp
 body.contact-page .foot-title { font-size: clamp(64px, 11vw, 168px); letter-spacing: -0.02em; }
 body.contact-page .foot-lines p { margin-bottom: 10px; font-size: clamp(24px, 3.4vw, 46px); }
 body.contact-page .foot-note { grid-column: 1; margin-top: clamp(8px, 1.6vw, 24px); font-size: 15px; }
+/* The contact details are one block; in the band they stay three separate grid items, as before. */
+.foot-text { display: contents; }
+.foot-art { display: none; margin: 0; }
+/* Contact page with a work beside the details: the whole image, never cropped */
+body.contact-page .foot.has-art .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 84px); align-items: center; }
+body.contact-page .foot.has-art .foot-text { display: block; }
+body.contact-page .foot.has-art .foot-title { margin-bottom: clamp(20px, 2.6vw, 36px); }
+body.contact-page .foot.has-art .foot-art { display: block; justify-self: end; }
+.foot-art img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(72vh, 760px); }
+.foot-art figcaption { margin-top: 12px; font: 400 12px/1.5 var(--mono); letter-spacing: 0.04em; color: var(--paper-muted); }
+.foot-art a { color: inherit; text-decoration: none; }
+.foot-art figcaption a:hover { color: var(--salmon); }
+@media (max-width: 899px) {
+  body.contact-page .foot.has-art .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  body.contact-page .foot.has-art .foot-art { justify-self: start; }
+  .foot-art img { max-height: 58vh; }
+}
 
 /* ---------- Enlarged view ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: #0d0c0b; color: var(--paper); }

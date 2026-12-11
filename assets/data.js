@@ -1368,5 +1368,6 @@ window.SITE = {
     "I chose not to translate them and not to title the work: each viewer understands only part of what is said, depending on the languages they speak, so the video places the audience in the very situation it describes. It was made with seven contributors, from artists and students to a surveyor and a life coach."
    ]
   }
- ]
+ ],
+ "contactWork": "selfportrait-i"
 };
